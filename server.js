@@ -1,4 +1,24 @@
+const net = require("net")
 require("dotenv").config()
+const socket = net.createConnection({
+  host: "ac-l5wsafo-shard-00-00.vicgmtj.mongodb.net",
+  port: 27017,
+  timeout: 10000
+})
+
+socket.on("connect", () => {
+  console.log("SUCCESS: Railway can reach MongoDB!")
+  socket.end()
+})
+
+socket.on("timeout", () => {
+  console.log("FAILED: Connection timed out!")
+  socket.destroy()
+})
+
+socket.on("error", (error) => {
+  console.log("CONNECTION ERROR:", error.message)
+})
 console.log("Current Environment:", process.env.NODE_ENV)
 const express = require("express")
 const connectDB = require("./db")
