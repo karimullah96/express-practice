@@ -57,5 +57,14 @@ app.use((err, req, res, next) => {
 })
 startServer().catch((error) => {
   console.error("Server startup failed:", error)
+
+  if (error.reason?.servers) {
+    for (const [address, server] of error.reason.servers) {
+      console.log("MongoDB server:", address)
+      console.log("Server error:", server.error?.message)
+      console.log("Error code:", server.error?.code)
+    }
+  }
+
   process.exit(1)
 })
