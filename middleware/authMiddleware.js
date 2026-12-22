@@ -1,9 +1,10 @@
+
 const jwt = require("jsonwebtoken")
+const User = require("../user")
 
 const JWT_SECRET = process.env.JWT_SECRET
 
-const authMiddleware = (req, res, next) => {
-
+const authMiddleware = async (req, res, next) => {
   const token = req.headers.authorization?.split(" ")[1]
 
   if (!token) {
@@ -15,7 +16,15 @@ const authMiddleware = (req, res, next) => {
   try {
     const verified = jwt.verify(token, JWT_SECRET)
 
-    req.user = verified
+    const user = await User.findById(verified.id).select("-password")
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      })
+    }
+
+    req.user = user
 
     next()
 
