@@ -1,4 +1,7 @@
 const mongoose = require("mongoose")
+console.log("NODE_ENV:", process.env.NODE_ENV)
+console.log("PROD_MONGO_URI exists:", Boolean(process.env.PROD_MONGO_URI))
+console.log("DEV_MONGO_URI exists:", Boolean(process.env.DEV_MONGO_URI))
 
 async function connectDB() {
 
